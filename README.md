@@ -10,6 +10,8 @@
 
 | Modul | Topik | Folder |
 |---|---|---|
+| Modul 1 | HTML Dasar & Screenshot | [modul 1](modul%201/screenshots/) |
+| Modul 2 | Semantic HTML & Screenshot | [modul 2](modul%202/screenshots/) |
 | Modul 3 | Form HTML | [MODUL 3](MODUL%203/) |
 | Modul 4 | CSS Dasar & Tabel | [MODUL 4](MODUL%204/) |
 | Modul 5 | CSS Layouting | [MODUL 5](MODUL%205/) |
