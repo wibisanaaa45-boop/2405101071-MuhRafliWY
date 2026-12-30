@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Pendaftaran Anggota - Perpustakaan Kota Madiun</title>
+</head>
+<body>
+
+    <h1>Formulir Pendaftaran Anggota</h1>
+    <h2>Perpustakaan Kota Madiun</h2>
+
+    <form action="proses_perpus.php" method="post">
+
+        <p>
+            <label for="no_ktp">No. KTP / NIK:</label>
+            <input type="text" id="no_ktp" name="no_ktp" maxlength="16" required>
+        </p>
+
+        <p>
+            <label for="nama">Nama Lengkap:</label>
+            <input type="text" id="nama" name="nama" placeholder="Sesuai KTP" required>
+        </p>
+
+        <p>
+            Jenis Kelamin:
+            <input type="radio" id="laki" name="jenis_kelamin" value="laki-laki" checked>
+            <label for="laki">Laki-Laki</label>
+            <input type="radio" id="perempuan" name="jenis_kelamin" value="perempuan">
+            <label for="perempuan">Perempuan</label>
+        </p>
+
+        <p>
+            <label for="alamat">Alamat:</label><br>
+            <textarea id="alamat" name="alamat" rows="4" cols="40" placeholder="Alamat lengkap"></textarea>
+        </p>
+
+        <p>
+            <label for="kecamatan">Kecamatan:</label>
+            <select id="kecamatan" name="kecamatan">
+                <option value="Manguharjo">Manguharjo</option>
+                <option value="Taman" selected>Taman</option>
+                <option value="Kartoharjo">Kartoharjo</option>
+            </select>
+        </p>
+
+        <p>
+            <label for="pekerjaan">Pekerjaan:</label>
+            <select id="pekerjaan" name="pekerjaan">
+                <option value="pelajar">Pelajar</option>
+                <option value="mahasiswa">Mahasiswa</option>
+                <option value="pegawai">Pegawai</option>
+                <option value="lainnya">Lainnya</option>
+            </select>
+        </p>
+
+        <p>
+            Minat Bacaan:
+            <input type="checkbox" id="m_novel" name="minat[]" value="novel">
+            <label for="m_novel">Novel</label>
+            <input type="checkbox" id="m_ilmiah" name="minat[]" value="ilmiah">
+            <label for="m_ilmiah">Ilmu Pengetahuan</label>
+            <input type="checkbox" id="m_sejarah" name="minat[]" value="sejarah">
+            <label for="m_sejarah">Sejarah</label>
+            <input type="checkbox" id="m_komputer" name="minat[]" value="komputer">
+            <label for="m_komputer">Komputer</label>
+        </p>
+
+        <p>
+            <label for="password">Password Akun:</label>
+            <input type="password" id="password" name="password" required>
+        </p>
+
+        <p>
+            <label for="catatan">Catatan:</label><br>
+            <textarea id="catatan" name="catatan" rows="3" cols="40"></textarea>
+        </p>
+
+        <p>
+            <input type="submit" value="Daftar">
+        </p>
+
+    </form>
+
+</body>
+</html>

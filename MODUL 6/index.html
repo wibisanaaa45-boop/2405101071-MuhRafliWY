@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Modul 6 - JavaScript</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 0; padding: 20px; }
+.halaman { max-width: 880px; margin: auto; }
+.judul { background: #1d4ed8; color: white; padding: 4px 20px; border-radius: 8px; }
+.bagian { margin: 30px 0; }
+.bagian > h2 { border-bottom: 3px solid #1d4ed8; padding-bottom: 4px; }
+input[type=button], button { padding: 6px 14px; cursor: pointer; }
+</style>
+<script>
+// document.write setelah halaman selesai dimuat akan MENGHAPUS seluruh halaman,
+// jadi hasil tombol ditulis ke dalam <div> memakai fungsi tulis().
+function tulis(id, teks) { document.getElementById(id).innerHTML = teks; }
+
+function pesan() { alert("memanggil javascript lewat body onload"); }
+
+function pemasukanData() {
+  var nama = prompt("Siapa nama Anda?", "Masukkan nama anda");
+  document.getElementById("o3").textContent = "Hai, " + nama;
+}
+
+function aritmatika(val1, val2) {
+  tulis("o5", "Perkalian : val1*val2 = " + (val1 * val2) +
+    "<br>Pembagian : val1/val2 = " + (val1 / val2) +
+    "<br>Penjumlahan : val1+val2 = " + (val1 + val2) +
+    "<br>Pengurangan : val1-val2 = " + (val1 - val2) +
+    "<br>Modulus : val1%val2 = " + (val1 % val2));
+}
+
+function relasional() {
+  var val1 = Number(window.prompt("Nilai I :"));
+  var val2 = Number(window.prompt("Nilai II :"));
+  tulis("o6", "val1==val2 : " + (val1 == val2) + "<br>val1!=val2 : " + (val1 != val2) +
+    "<br>val1&gt;val2 : " + (val1 > val2) + "<br>val1&lt;val2 : " + (val1 < val2));
+}
+
+function cekLulus() {
+  var nilai = prompt("Nilai (0-100): ", 0);
+  var hasil = "";
+  if (nilai >= 60)
+    hasil = "Lulus";
+  else
+    hasil = "Tidak Lulus";
+  tulis("o7", "Hasil: " + hasil);
+}
+
+function cekSwitch() {
+  var val1 = window.prompt("Input Nilai (1-5):");
+  switch (val1) {
+    case "1": tulis("o8", "bilangan satu"); break;
+    case "2": tulis("o8", "bilangan dua"); break;
+    case "3": tulis("o8", "bilangan tiga"); break;
+    case "4": tulis("o8", "bilangan empat"); break;
+    case "5": tulis("o8", "bilangan lima"); break;
+    default:  tulis("o8", "bilangan lainnya");
+  }
+}
+
+function tebak() {
+  var val1 = document.kirim.T1.value;
+  if (val1 % 2 == 0)
+    document.kirim.T2.value = "bilangan genap";
+  else
+    document.kirim.T2.value = "bilangan ganjil";
+}
+
+function ubahWarnaLB(warna) { document.bgColor = warna; }
+function ubahWarnaLD(warna) { document.fgColor = warna; }
+
+function konversi() {
+  var teks = document.getElementById("angka").value;
+  var n = Number(teks);
+  var huruf;
+  if (teks === "" || n < 0 || n > 100) huruf = "Masukkan nilai 0 sampai 100";
+  else if (n <= 40) huruf = "E";
+  else if (n <= 55) huruf = "D";
+  else if (n <= 60) huruf = "C";
+  else if (n <= 65) huruf = "BC";
+  else if (n <= 70) huruf = "B";
+  else if (n <= 80) huruf = "AB";
+  else huruf = "A";
+  document.getElementById("hasilHuruf").textContent = "Nilai huruf: " + huruf;
+}
+
+function hitung(operator) {
+  var a = document.getElementById("bil1").value;
+  var b = document.getElementById("bil2").value;
+  var hasil;
+  if (a === "" || b === "") hasil = "Isi kedua bilangan";
+  else if (operator === "/" && Number(b) === 0) hasil = "Tidak bisa dibagi 0";
+  else {
+    a = Number(a); b = Number(b);
+    if (operator === "+") hasil = a + b;
+    else if (operator === "-") hasil = a - b;
+    else if (operator === "x") hasil = a * b;
+    else hasil = a / b;
+  }
+  document.getElementById("hasil").value = hasil;
+}
+</script>
+</head>
+<body onload="pesan()">
+<div class="halaman">
+<div class="judul"><h1>Modul 6 - JavaScript</h1></div>
+<p><a href="#s01">Alert</a> | <a href="#s02">Document write</a> | <a href="#s03">Prompt</a> | <a href="#s04">Body onload</a> | <a href="#s05">Aritmatika</a> | <a href="#s06">Relasional</a> | <a href="#s07">If - else</a> | <a href="#s08">Switch</a> | <a href="#s09">Looping for</a> | <a href="#s10">Form ganjil / genap</a> | <a href="#s11">Objek document (warna)</a> | <a href="#s12">Tugas 1: Konversi nilai</a> | <a href="#s13">Tugas 2: Kalkulator</a> | <a href="#s14">Terakhir dimodifikasi</a></p>
+<section class="bagian" id="s01">
+<h2>Alert</h2>
+<input type="button" value="Tampilkan alert" onclick="window.alert('Ini merupakan pesan untuk Anda')">
+</section>
+
+<section class="bagian" id="s02">
+<h2>Document write</h2>
+<p>Percobaan memakai JavaScript:<br>
+<script>
+document.write("Selamat Mencoba JavaScript<br>");
+document.write("Semoga sukses!");
+</script></p>
+</section>
+
+<section class="bagian" id="s03">
+<h2>Prompt</h2>
+<input type="button" value="Isi nama" onclick="pemasukanData()">
+<div id="o3"></div>
+</section>
+
+<section class="bagian" id="s04">
+<h2>Body onload</h2>
+<p>Pesan alert "memanggil javascript lewat body onload" muncul saat halaman dibuka.</p>
+</section>
+
+<section class="bagian" id="s05">
+<h2>Aritmatika</h2>
+<input type="button" value="arithmetic" onclick="aritmatika(9,4)">
+<div id="o5"></div>
+</section>
+
+<section class="bagian" id="s06">
+<h2>Relasional</h2>
+<input type="button" value="relational" onclick="relasional()">
+<div id="o6"></div>
+</section>
+
+<section class="bagian" id="s07">
+<h2>If - else</h2>
+<input type="button" value="Cek nilai" onclick="cekLulus()">
+<div id="o7"></div>
+</section>
+
+<section class="bagian" id="s08">
+<h2>Switch</h2>
+<input type="button" value="switch" onclick="cekSwitch()">
+<div id="o8"></div>
+</section>
+
+<section class="bagian" id="s09">
+<h2>Looping for</h2>
+<p><script>
+for (var x = 0; x <= 10; x++)
+  document.write(x + "<br>");
+</script></p>
+</section>
+
+<section class="bagian" id="s10">
+<h2>Form ganjil / genap</h2>
+<form name="kirim" onsubmit="return false">
+<p>BIL <input type="text" name="T1" size="20"> MERUPAKAN BIL <input type="text" name="T2" size="20"></p>
+<input type="button" value="TEBAK" onclick="tebak()">
+</form>
+</section>
+
+<section class="bagian" id="s11">
+<h2>Objek document (warna)</h2>
+<input type="button" value="Latar Belakang Hijau" onclick="ubahWarnaLB('GREEN')">
+<input type="button" value="Latar Belakang Putih" onclick="ubahWarnaLB('WHITE')">
+<input type="button" value="Teks Kuning" onclick="ubahWarnaLD('YELLOW')">
+<input type="button" value="Teks Biru" onclick="ubahWarnaLD('BLUE')">
+</section>
+
+<section class="bagian" id="s12">
+<h2>Tugas 1: Konversi nilai</h2>
+<p>Nilai angka (0-100): <input type="number" id="angka" min="0" max="100">
+<input type="button" value="Konversi" onclick="konversi()"></p>
+<h3 id="hasilHuruf"></h3>
+</section>
+
+<section class="bagian" id="s13">
+<h2>Tugas 2: Kalkulator</h2>
+<p>Bil 1 <input type="number" id="bil1"> Bil 2 <input type="number" id="bil2"></p>
+<p><button onclick="hitung('+')">+</button> <button onclick="hitung('-')">-</button> <button onclick="hitung('x')">x</button> <button onclick="hitung('/')">/</button></p>
+<p>Hasil <input type="text" id="hasil" readonly></p>
+</section>
+
+<section class="bagian" id="s14">
+<h2>Terakhir dimodifikasi</h2>
+<p><script>document.write("Dimodifikasi terakhir pada " + document.lastModified);</script></p>
+</section>
+</div>
+</body>
+</html>
